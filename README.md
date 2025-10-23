@@ -1,6 +1,6 @@
-# Portfolio Website App
+# Authentication System App
 
-- Hello guys, this is the flutist programmer and in this project I will show you how to build an authentication login system using HTML, CSS, and JavaScript.
+- Hello guys, this is the flutist programmer and in this project I will show you how to build an authentication system using HTML, CSS, and JavaScript.
 
 ## Instructions to run the project
 
