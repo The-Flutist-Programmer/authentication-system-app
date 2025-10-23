@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/*----------- Variables ------------*/
+:root {
+  --primary-color: #007bff; /* A nice blue for accents */
+  --secondary-color: #4a4a4a; /* Dark gray for the slider */
+  --text-color: #333;
+  --border-color: #ddd;
+  --bg-color: #f4f7f6;
+  --white: #fff;
+  --error-color: #ff4f4d;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/*----------- Global Resets -------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--bg-color);
+}
+
+.wrapper {
+  width: 400px;
+  background: var(--white);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.slide-controls {
+  position: relative;
+  display: flex;
+  height: 50px;
+  width: 100%;
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.slide-controls .slide {
+  height: 100%;
+  width: 50%;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 50px;
+  cursor: pointer;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.slide-controls input[type='radio'] {
+  display: none;
+}
+
+.slide-controls .slider-tab {
+  position: absolute;
+  height: 100%;
+  width: 50%;
+  background: var(--primary-color);
+  left: 0;
+  border-radius: 10px;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+#signup:checked ~ .slider-tab {
+  left: 50%;
+}
+
+#login:checked ~ label.login,
+#signup:checked ~ label.signup {
+  color: var(--white);
+  cursor: default;
+  user-select: none;
+}
+
+#signup:checked ~ label.login {
+  color: var(--text-color);
+}
+
+#login:checked ~ label.signup {
+  color: var(--text-color);
+}
+
+.form-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.form-container .form-inner {
+  display: flex;
+  width: 200%;
+}
+
+.form-inner form {
+  width: 50%;
+  padding: 0 10px;
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+#signup:checked ~ .form-inner form.login {
+  margin-left: -50%;
+}
+
+.form-inner form .field {
+  height: 55px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.form-inner form .field input {
+  height: 100%;
+  width: 100%;
+  padding-left: 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 16px;
+  transition: all 0.3s ease;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.form-inner form .field input:focus {
+  border-color: var(--primary-color);
+}
+
+.form-inner form .btn input {
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 500;
+  padding-left: 0;
+  border: none;
+  cursor: pointer;
+  background: var(--primary-color);
+}
+
+.form-inner form .pass-link a,
+.form-inner form .signup-link a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.form-inner form .pass-link {
+  margin: 10px;
+}
+
+.form-inner form .signup-link {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.form-inner form .pass-link a:hover,
+.form-inner form .signup-link a:hover {
+  text-decoration: underline;
+}
+
+.error-text {
+  color: var(--error-color);
+  font-size: 12px;
+  margin-top: -15px;
+  margin-bottom: 5px;
+  padding-left: 5px;
+  height: 15px;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 40px !important;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: var(--primary-color);
+}
+
+.forgot-password-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.forgot-password-modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 20px;
+  width: 380px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.modal-content p {
+  font-size: 14px;
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#forgot-password-form .field-group {
+  margin-bottom: 20px;
+}
+
+#forgot-password-form input[type='email'] {
+  height: 55px;
+  width: 100%;
+  padding-left: 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+#forgot-password-form .btn input {
+  width: 100%;
+  height: 55px;
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 500;
+  padding-left: 0;
+  border: none;
+  cursor: pointer;
+  background: var(--primary-color);
+  border-radius: 8px;
+}
+
+.close-modal-btn {
+  border: none;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 35px;
+  line-height: 1;
+  cursor: pointer;
+  background: none;
+  color: var(--text-color);
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.close-modal-btn:hover {
+  opacity: 1;
+  color: var(--error-color);
+}
+
+.modal-message {
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 15px !important;
+  text-align: center;
+}

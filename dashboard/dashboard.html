@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+
+<body>
+  <div class="welcome">
+    <h1 id="welcomeMessage">Welcome to your Dashboard!</h1>
+    <p>Your authentication token (email) was successfully retrieved from Local Storage.</p>
+
+    <div class="user-info">
+      <p><strong>Status:</strong> Logged In</p>
+      <p><strong>User Email:</strong> <span id="userEmailDisplay">...</span></p>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script src="./dashboard.js"></script>
+</body>
+
+</html>

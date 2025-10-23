@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #e0f7fa;
+  margin: 0;
+}
+
+.welcome {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 1 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.welcome h1 {
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.user-info {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px dashed #007bff;
+  border-radius: 5px;
+  background: #f0f8ff;
+}
+
+.user-info p {
+  margin: 5px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.welcome button {
+  background: #ff4d4d;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 25px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.welcome button:hover {
+  background: #e60000;
+}

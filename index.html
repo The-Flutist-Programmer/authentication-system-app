@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Signup Form</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="forgot-password-modal">
+    <div class="modal-content">
+      <h2>Forgot Password</h2>
+      <p>Enter your registered email address to receive a password reset link.</p>
+
+      <form id="forgot-password-form">
+        <div class="field-group">
+          <div class="field">
+            <input type="email" id="forgot-email" placeholder="Email Address" autocomplete="off" required />
+          </div>
+          <div class="error-text" id="forgot-email-error"></div>
+        </div>
+        <div class="field btn">
+          <input type="submit" value="Send Reset Link">
+        </div>
+        <p class="modal-message" id="forgot-message"></p>
+      </form>
+      <button class="close-modal-btn">&times;</button>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="form-container">
+      <div class="slide-controls">
+        <input type="radio" name="slide" id="login" checked>
+        <input type="radio" name="slide" id="signup">
+        <label for="login" class="slide login">Login</label>
+        <label for="signup" class="slide signup">Signup</label>
+        <div class="slider-tab"></div>
+      </div>
+
+      <div class="form-inner">
+        <form action="#" class="login">
+          <div class="field-group">
+            <div class="field">
+              <input type="email" id="login-email" placeholder="Email Address" autocomplete="off" required />
+            </div>
+            <div class="error-text" id="login-email-error"></div>
+          </div>
+
+          <div class="field-group">
+            <div class="field password-field">
+              <input type="password" id="login-password" placeholder="Password" autocomplete="off" required />
+              <i class="fas fa-eye toggle-password" data-target="login-password"></i>
+            </div>
+            <div class="error-text" id="login-password-error"></div>
+          </div>
+
+          <div class="pass-link"><a href="#">Forgot password ?</a></div>
+          <div class="field btn"><input type="submit" value="Login" /></div>
+          <div class="signup-link">Not a member ? <a href="">Signup Now</a></div>
+        </form>
+
+        <form action="#" class="signup">
+          <div class="field-group">
+            <div class="field">
+              <input type="email" id="signup-email" placeholder="Email Address" autocomplete="off" required />
+            </div>
+            <div class="error-text" id="signup-email-error"></div>
+          </div>
+
+          <div class="field-group">
+            <div class="field password-field">
+              <input type="password" id="signup-password" placeholder="Password" autocomplete="off" required />
+              <i class="fas fa-eye toggle-password" data-target="signup-password"></i>
+            </div>
+            <div class="error-text" id="signup-password-error"></div>
+          </div>
+
+          <div class="field-group">
+            <div class="field password-field">
+              <input type="password" id="signup-confirm-password" placeholder="Confirm password" autocomplete="off"
+                required />
+              <i class="fas fa-eye toggle-password" data-target="signup-confirm-password"></i>
+            </div>
+            <div class="error-text" id="signup-confirm-password-error"></div>
+          </div>
+
+          <div class="field btn"><input type="submit" value="Signup"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
